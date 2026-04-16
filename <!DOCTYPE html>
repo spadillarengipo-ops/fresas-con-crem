@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fresas & Crema • Deliciosas Fresas con Crema</title>
+  <style>
+    :root {
+      --rosa: #ff4d94;
+      --rosa-claro: #ff80b3;
+      --verde: #00b36b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #fff0f5, #f0fff0);
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: rgba(255, 77, 148, 0.95);
+      color: white;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1587829741301-dc798e83add3?ixlib=rb-4.0.3&auto=format&fit=crop&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      margin-top: 70px;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      padding: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 4.5rem;
+      margin-bottom: 1rem;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.6);
+    }
+
+    .hero p {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 35px;
+      background: var(--rosa);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      transition: all 0.3s;
+      box-shadow: 0 8px 15px rgba(255, 77, 148, 0.4);
+    }
+
+    .btn:hover {
+      transform: scale(1.08);
+      background: #e6007a;
+    }
+
+    .whatsapp-btn {
+      background: #25D366;
+      box-shadow: 0 8px 15px rgba(37, 211, 102, 0.4);
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 35px;
+      color: white;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      z-index: 2000;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .whatsapp-btn:hover {
+      transform: scale(1.15);
+    }
+
+    section {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2.8rem;
+      margin-bottom: 3rem;
+      color: var(--rosa);
+    }
+
+    .productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-15px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .card h3 {
+      color: var(--rosa);
+      margin: 10px 0;
+    }
+
+    .precio {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--verde);
+      margin: 10px 0;
+    }
+
+    .btn-pedir {
+      background: var(--rosa);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      margin-top: 10px;
+    }
+
+    .sobre-nosotros {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+    }
+
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .social {
+      margin: 20px 0;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <nav>
+      <div class="logo">
+        🍓 Fresas & Crema
+      </div>
+      <div>
+        <a href="#menu" style="color:white; margin:0 15px; text-decoration:none;">Menú</a>
+        <a href="#sobre" style="color:white; margin:0 15px; text-decoration:none;">Nosotros</a>
+        <a href="#contacto" style="color:white; margin:0 15px; text-decoration:none;">Contacto</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Las mejores<br>Fresas con Crema</h1>
+      <p>Frescas, dulces y con mucho amor ❤️</p>
+      <a href="https://wa.me/59163746948?text=Hola!%20Quiero%20hacer%20un%20pedido%20de%20fresas%20con%20crema" class="btn" target="_blank">
+        Pedir por WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- Menú -->
+  <section id="menu">
+    <h2>Nuestro Menú</h2>
+    <div class="productos">
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1563729784474-77d17bfdd2e0?ixlib=rb-4.0.3&auto=format&fit=crop&q=80" alt="Fresas con Crema Pequeña">
+        <div class="card-content">
+          <h3>Fresas con Crema Pequeña</h3>
+          <p>Porción ideal para una persona</p>
+          <div class="precio">Bs. 25</div>
+          <button class="btn-pedir" onclick="pedirWhatsApp('Fresas con Crema Pequeña - Bs.25')">Pedir ahora</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a9c?ixlib=rb-4.0.3&auto=format&fit=crop&q=80" alt="Fresas con Crema Mediana">
+        <div class="card-content">
+          <h3>Fresas con Crema Mediana</h3>
+          <p>Para compartir o más antojo</p>
+          <div class="precio">Bs. 40</div>
+          <button class="btn-pedir" onclick="pedirWhatsApp('Fresas con Crema Mediana - Bs.40')">Pedir ahora</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1576616211975-3e8c0c3c8f8e?ixlib=rb-4.0.3&auto=format&fit=crop&q=80" alt="Fresas con Crema Grande">
+        <div class="card-content">
+          <h3>Fresas con Crema Grande</h3>
+          <p>Perfecta para compartir</p>
+          <div class="precio">Bs. 55</div>
+          <button class="btn-pedir" onclick="pedirWhatsApp('Fresas con Crema Grande - Bs.55')">Pedir ahora</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Sobre Nosotros -->
+  <section id="sobre" class="sobre-nosotros">
+    <h2>¿Por qué elegirnos?</h2>
+    <p style="font-size:1.3rem; max-width:700px; margin:0 auto;">
+      Usamos fresas frescas del día, crema batida casera y mucho cariño. 
+      ¡Cada porción es preparada con amor para que disfrutes el mejor postre de la ciudad!
+    </p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>🍓 Fresas & Crema</strong></p>
+    <p>Entregas rápidas • Solo pedidos por WhatsApp</p>
+    <div class="social">
+      <p>📱 <strong>63746948</strong></p>
+    </div>
+    <p>&copy; 2026 Todos los derechos reservados</p>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a href="https://wa.me/59163746948?text=Hola!%20Vi%20tu%20p%C3%A1gina%20y%20quiero%20hacer%20un%20pedido%20de%20fresas%20con%20crema" 
+     class="whatsapp-btn" target="_blank" title="Pedir por WhatsApp">
+    💬
+  </a>
+
+  <script>
+    function pedirWhatsApp(producto) {
+      const numero = "59163746948"; // Agrega el código de país si es necesario
+      const mensaje = `Hola! Quiero pedir: *${producto}*`;
+      const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, '_blank');
+    }
+
+    // Scroll suave para los enlaces del menú
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        if (this.getAttribute('href') !== '#') {
+          e.preventDefault();
+          document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Mensaje de bienvenida
+    console.log("%c¡Bienvenido a Fresas & Crema! 🍓", "color:#ff4d94; font-size:16px; font-weight:bold");
+  </script>
+</body>
+</html>
